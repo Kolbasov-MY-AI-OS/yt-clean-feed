@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 13px -apple-system, system-ui, sans-serif; width: 340px; margin: 0; padding: 14px; color: #1a1a1a; }
+    h1 { font-size: 15px; margin: 0 0 10px; }
+    h1 small { font-weight: 400; color: #999; font-size: 11px; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin: 8px 0; }
+    .stats { display: flex; gap: 8px; margin: 10px 0; }
+    .stat { flex: 1; background: #f3f3f3; border-radius: 8px; padding: 8px; text-align: center; }
+    .stat b { display: block; font-size: 18px; }
+    label.small { font-size: 12px; color: #555; display: block; margin-top: 10px; }
+    textarea { width: 100%; box-sizing: border-box; height: 52px; font: inherit; margin-top: 4px; }
+    select, input[type=number] { font: inherit; }
+    input[type=number] { width: 64px; }
+    button { margin-top: 8px; width: 100%; padding: 7px; border: 0; border-radius: 6px; background: #1a1a1a; color: #fff; font: inherit; cursor: pointer; }
+    button.light { background: #eee; color: #333; }
+    ul { list-style: none; padding: 0; margin: 6px 0 0; max-height: 190px; overflow-y: auto; }
+    li { padding: 5px 0; border-bottom: 1px solid #eee; font-size: 12px; display: flex; gap: 6px; align-items: flex-start; }
+    li .text { flex: 1; min-width: 0; }
+    li .title { color: #888; }
+    li .why { display: block; color: #b25; font-size: 11px; }
+    li button { width: auto; margin: 0; padding: 3px 7px; font-size: 11px; white-space: nowrap; }
+    #empty { color: #999; font-size: 12px; padding: 6px 0; }
+    #saved { color: #2a8a3a; font-size: 12px; text-align: center; height: 14px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>YouTube без російського контенту <small id="ver"></small></h1>
+
+  <div class="row">
+    <span>Увімкнено</span>
+    <input type="checkbox" id="enabled">
+  </div>
+  <div class="row">
+    <span>Режим</span>
+    <select id="mode">
+      <option value="block">Сховати + «Не рекомендувати канал»</option>
+      <option value="hide">Тільки сховати</option>
+    </select>
+  </div>
+  <div class="row">
+    <span>Обробляти Shorts (і гортати далі)</span>
+    <input type="checkbox" id="shorts">
+  </div>
+  <div class="row">
+    <span>Ліміт блокувань на день</span>
+    <input type="number" id="dailyLimit" min="1" max="1000">
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="count">0</b>каналів сьогодні</div>
+    <div class="stat"><b id="hidden">0</b>просто сховано</div>
+  </div>
+
+  <label class="small">Білий список - назва каналу або @handle, кожен з нового рядка</label>
+  <textarea id="whitelist"></textarea>
+  <button id="save">Зберегти</button>
+  <div id="saved"></div>
+
+  <label class="small">Останні дії. «Не чіпати» додає канал у білий список</label>
+  <ul id="log"></ul>
+  <div id="empty" hidden>Поки нічого не сховано.</div>
+  <button id="clear" class="light">Очистити кеш каналів</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
