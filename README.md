@@ -4,7 +4,14 @@
 
 Скарг не надсилає й нікуди не передає дані: усе зберігається у вашому браузері.
 
-## Встановлення (2 хвилини)
+## Встановлення
+
+### З магазину Chrome (1 хвилина)
+
+1. Відкрийте сторінку розширення в магазині Chrome: [YouTube без російського контенту](https://chromewebstore.google.com/detail/odkpicgjcdppmefmgoigjlddbmfjlmhg) і натисніть «Додати в Chrome».
+2. Закріпіть іконку розширення (пазл → шпилька) й оновіть вкладку YouTube.
+
+### З архіву (запасний спосіб, 2 хвилини)
 
 1. Завантажте архів: [yt-clean-feed.zip](https://github.com/serj-tankian-game/yt-clean-feed/releases/latest/download/yt-clean-feed.zip) і розпакуйте.
 2. Відкрийте `chrome://extensions` і ввімкніть «Режим розробника» (вгорі праворуч).
